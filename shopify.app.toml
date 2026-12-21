@@ -2,7 +2,7 @@
 
 client_id = "3323f53b53b4e0bcd53b0fbbe23da404"
 name = "Vibecheck"
-application_url = "https://shopify-vibecheck.onrender.com"
+application_url = "https://shopify-vibecheck-1.onrender.com"
 embedded = true
 
 [access_scopes]
@@ -57,7 +57,7 @@ uri = "/webhooks/compliance"
 
 [auth]
 redirect_urls = [
-   "https://shopify-vibecheck.onrender.com/auth/callback"
+   "https://shopify-vibecheck-1.onrender.com/auth/callback"
 ]
 
 [build]
