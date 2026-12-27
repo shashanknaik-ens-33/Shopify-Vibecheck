@@ -4,6 +4,7 @@ import { reactRouter } from "@react-router/dev/vite";
 import { defineConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 import netlifyReactRouter from "@netlify/vite-plugin-react-router";
+import tailwindcss from "@tailwindcss/vite";
 
 // Preserve Shopify's local development environment handling.
 if (
@@ -55,6 +56,7 @@ export default defineConfig({
     reactRouter(),
     netlifyReactRouter(),
     tsconfigPaths(),
+    tailwindcss(),
   ],
 
   build: {

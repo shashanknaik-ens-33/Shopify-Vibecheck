@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #f4f6f5;
+  --color-surface: #ffffff;
+  --color-border-soft: #e5ebe7;
+  --color-forest-950: #0a291a;
+  --color-forest-900: #0d3b26;
+  --color-forest-800: #114b31;
+  --color-forest-700: #12623c;
+  --color-forest-600: #17784b;
+  --color-mint-soft: #e8f3ec;
+  --color-ink: #111a15;
+  --color-muted: #5c6862;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature diagonal hatch pattern from the Vibecheck dashboard & analytics charts */
+.vc-hatch {
+  background-color: #f3f5f4;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #d6dcd8 0px,
+    #d6dcd8 2px,
+    transparent 2px,
+    transparent 7px
+  );
+}
+
+/* Hero forest green gradient matching the lead KPI cards */
+.vc-hero-card {
+  background: linear-gradient(135deg, #0d5a36 0%, #146c43 52%, #19784c 100%);
+}
+
+/* Diffused elevation shadow inspired by the three-card front layer reference */
+.vc-front-card-shadow {
+  box-shadow:
+    0 34px 60px -24px rgba(10, 38, 25, 0.28),
+    0 18px 30px -16px rgba(10, 38, 25, 0.14);
+}
+
+.vc-front-card-shadow:hover {
+  box-shadow:
+    0 42px 72px -22px rgba(10, 38, 25, 0.34),
+    0 22px 36px -14px rgba(10, 38, 25, 0.18);
+}
+
+.vc-panel-shadow {
+  box-shadow:
+    0 1px 2px rgba(15, 36, 26, 0.03),
+    0 6px 20px -12px rgba(15, 36, 26, 0.08);
+}
+
+@keyframes vc-scan-sweep {
+  0% {
+    transform: translateY(0%);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(100%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 0.9;
+  }
+}
+
+.vc-scan-line {
+  animation: vc-scan-sweep 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vc-scan-line {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
