@@ -30,6 +30,7 @@ import { SkinAnalyzerView } from './components/SkinAnalyzerView';
 import { AnalyticsView } from './components/AnalyticsView';
 import { ConfigurationView, SettingsView } from './components/ConfigSettingsViews';
 import CustomerTable from '../components/dashboard/CustomerTable.jsx';
+import { useNavigate } from 'react-router';
 
 const STORAGE_KEY = 'vibecheck_app_state_v1';
 
@@ -106,9 +107,10 @@ function resolveInitialView(): AppView {
   return 'launcher';
 }
 
-export default function App({ customerData }) {
+export default function App({ customerData, initialView }) {
+  const navigate = useNavigate();
   const [state, setState] = useState<PersistedState>(loadInitialState);
-  const [view, setView] = useState<AppView>(resolveInitialView);
+  const [view, setView] = useState<AppView>(initialView ?? resolveInitialView);
   const [isTryOnModalOpen, setIsTryOnModalOpen] = useState(false);
   const [activeTryOnProduct, setActiveTryOnProduct] = useState<CatalogProduct | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
@@ -241,6 +243,20 @@ export default function App({ customerData }) {
   };
 
   const handleNavigate = (nextView: AppView) => {
+    const routeByView: Partial<Record<AppView, string>> = {
+      launcher: '/app',
+      analytics: '/app/analytics',
+      customers: '/app/customers',
+      config: '/app/configuration',
+      settings: '/app/settings',
+      tryon: '/app/tryon',
+      skin: '/app/skin',
+    };
+    const route = routeByView[nextView];
+    if (route) {
+      navigate(route);
+      return;
+    }
     setView(nextView);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
