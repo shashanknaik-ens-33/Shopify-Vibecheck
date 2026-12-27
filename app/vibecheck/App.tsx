@@ -275,7 +275,6 @@ export default function App({ customerData, initialView }) {
       ) : (
         <WorkspaceShell
           activeView={view}
-          storeDomain={state.settings.storeDomain}
           onNavigate={handleNavigate}
         >
           {view === 'tryon' && (
