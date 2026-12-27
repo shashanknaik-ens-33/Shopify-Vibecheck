@@ -29,6 +29,7 @@ import { LiveTryOnModal } from './components/LiveTryOnModal';
 import { SkinAnalyzerView } from './components/SkinAnalyzerView';
 import { AnalyticsView } from './components/AnalyticsView';
 import { ConfigurationView, SettingsView } from './components/ConfigSettingsViews';
+import CustomerTable from '../components/dashboard/CustomerTable.jsx';
 
 const STORAGE_KEY = 'vibecheck_app_state_v1';
 
@@ -93,6 +94,7 @@ function resolveInitialView(): AppView {
     viewParam === 'tryon' ||
     viewParam === 'skin' ||
     viewParam === 'analytics' ||
+    viewParam === 'customers' ||
     viewParam === 'config' ||
     viewParam === 'settings'
   ) {
@@ -104,7 +106,7 @@ function resolveInitialView(): AppView {
   return 'launcher';
 }
 
-export default function App() {
+export default function App({ customerData }) {
   const [state, setState] = useState<PersistedState>(loadInitialState);
   const [view, setView] = useState<AppView>(resolveInitialView);
   const [isTryOnModalOpen, setIsTryOnModalOpen] = useState(false);
@@ -290,6 +292,15 @@ export default function App() {
               skinScans={state.skinScans}
               products={state.products}
             />
+          )}
+
+          {view === 'customers' && (
+            <section className="vc-card vc-span-all">
+              <CustomerTable
+                rows={customerData?.rows ?? []}
+                error={customerData?.error ?? null}
+              />
+            </section>
           )}
 
           {view === 'config' && (

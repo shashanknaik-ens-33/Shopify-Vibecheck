@@ -8,6 +8,7 @@ import {
   Settings,
   SlidersHorizontal,
   Sparkles,
+  UsersRound,
   X,
 } from 'lucide-react';
 import type { AppView } from '../types/vibecheck';
@@ -23,6 +24,7 @@ const VIEW_TITLES: Record<Exclude<AppView, 'launcher'>, string> = {
   tryon: 'Virtual Try-On',
   skin: 'Skin Analyzer',
   analytics: 'Analytics',
+  customers: 'Customers',
   config: 'Configuration',
   settings: 'Settings',
 };
@@ -31,6 +33,7 @@ const NAV_ITEMS: { id: Exclude<AppView, 'launcher'>; label: string; icon: typeof
   { id: 'tryon', label: 'Virtual Try-On', icon: Sparkles },
   { id: 'skin', label: 'Skin Analyzer', icon: ScanFace },
   { id: 'analytics', label: 'Analytics', icon: BarChart3 },
+  { id: 'customers', label: 'Customers', icon: UsersRound },
   { id: 'config', label: 'Configuration', icon: SlidersHorizontal },
   { id: 'settings', label: 'Settings', icon: Settings },
 ];

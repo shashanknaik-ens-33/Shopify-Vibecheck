@@ -1,4 +1,4 @@
-export type AppView = 'launcher' | 'tryon' | 'skin' | 'analytics' | 'config' | 'settings';
+export type AppView = 'launcher' | 'tryon' | 'skin' | 'analytics' | 'customers' | 'config' | 'settings';
 
 export type ProductStatus = 'live' | 'prototype' | 'coming_soon' | 'not_supported';
 

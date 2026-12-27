@@ -1,6 +1,7 @@
 import { authenticate } from "../shopify.server";
 import { classifyProduct } from "../utils/product-classifier.server";
 import { getRecentTryOnTimes } from "../utils/analytics.server";
+import { getCustomerRows } from "../utils/customers.server";
 
 const PRODUCTS_QUERY = `#graphql
   query VibecheckProducts($cursor: String) {
@@ -37,7 +38,10 @@ const MAX_PAGES = 5; // up to 250 products
 export async function loader({ request }) {
   const { admin, session } = await authenticate.admin(request);
   const shop = session?.shop ?? "";
-  const recentTryOns = await getRecentTryOnTimes(shop);
+  const [recentTryOns, customerData] = await Promise.all([
+    getRecentTryOnTimes(shop),
+    getCustomerRows(shop),
+  ]);
 
   try {
     const nodes = [];
@@ -57,6 +61,7 @@ export async function loader({ request }) {
           truncated: false,
           shop,
           recentTryOns,
+          customerData,
           error: result.errors.map((item) => item.message).join("; "),
         };
       }
@@ -73,13 +78,14 @@ export async function loader({ request }) {
       ...classifyProduct(product),
     }));
 
-    return { products, truncated: hasNextPage, error: null, shop, recentTryOns };
+    return { products, truncated: hasNextPage, error: null, shop, recentTryOns, customerData };
   } catch (error) {
     return {
       products: [],
       truncated: false,
       shop,
       recentTryOns,
+      customerData,
       error:
         error instanceof Error
           ? error.message
@@ -91,7 +97,9 @@ export async function loader({ request }) {
 const FILTERS = ["all", "live", "prototype", "soon", "unsupported"];
 
 import VibecheckWorkspace from "../components/VibecheckWorkspace.jsx";
+import { useLoaderData } from "react-router";
 
 export default function Home() {
-  return <VibecheckWorkspace />;
+  const { customerData } = useLoaderData();
+  return <VibecheckWorkspace customerData={customerData} />;
 }
