@@ -42,6 +42,16 @@ interface PersistedState {
 }
 
 function loadInitialState(): PersistedState {
+  if (typeof window === 'undefined') {
+    return {
+      products: INITIAL_PRODUCTS,
+      categories: INITIAL_CATEGORIES,
+      sessions: INITIAL_TRYON_SESSIONS,
+      skinScans: INITIAL_SKIN_SCANS,
+      routineIds: ['sk-cleanser', 'sk-serum'],
+      settings: INITIAL_SETTINGS,
+    };
+  }
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
@@ -76,6 +86,7 @@ function loadInitialState(): PersistedState {
 }
 
 function resolveInitialView(): AppView {
+  if (typeof window === 'undefined') return 'launcher';
   const params = new URLSearchParams(window.location.search);
   const viewParam = params.get('view');
   if (
